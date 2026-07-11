@@ -3,7 +3,7 @@ import { profile, siteUrl } from "@/content/profile";
 
 export const defaultTitle = "Guilherme Fath | Full-Stack Product Engineer";
 export const defaultDescription =
-  "Full-stack product engineer building SaaS products, business systems and AI integrations with TypeScript, Next.js, NestJS, PostgreSQL and AWS.";
+  "Full-stack product engineer helping companies and remote teams build reliable SaaS products, business systems and AI integrations.";
 
 export function absoluteUrl(path = "/") {
   return new URL(path, siteUrl).toString();

@@ -1,6 +1,6 @@
 # Guilherme Fath Portfolio
 
-Public portfolio for Guilherme Fath, a full-stack product engineer building SaaS products, business systems and AI integrations.
+Public portfolio for Guilherme Fath, a full-stack product engineer helping companies and remote teams build SaaS products, business systems and AI integrations.
 
 ## Stack
 

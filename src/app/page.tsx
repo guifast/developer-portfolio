@@ -34,15 +34,15 @@ export default function HomePage() {
         <div className="container relative grid gap-10 py-16 md:py-24 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
           <div>
             <p className="eyebrow mb-5">
-              Brazil-based · Remote international work
+              Brazil-based · Remote teams · Selected client work
             </p>
             <h1 className="max-w-4xl text-balance font-display text-[clamp(2.55rem,7vw,5.7rem)] font-semibold leading-[0.96] tracking-normal text-white">
               I build the product, the system and the parts behind it.
             </h1>
             <p className="mt-6 max-w-2xl text-pretty text-lg leading-8 text-muted">
-              Full-stack product engineer working across SaaS, CRM,
-              e-commerce, fitness and real estate products. I move from product
-              thinking to interface, backend, data, integrations and launch.
+              I help companies and remote teams turn operational problems into
+              reliable software. My work spans product thinking, interface,
+              backend, data, integrations and launch.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/projects" className="button-primary">
@@ -204,18 +204,20 @@ export default function HomePage() {
         <div className="container rounded-lg border border-border bg-surface p-6 md:p-10">
           <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
-              <p className="eyebrow mb-4">Current focus</p>
+              <p className="eyebrow mb-4">Work together</p>
               <h2 className="max-w-3xl text-balance text-3xl font-semibold tracking-normal text-white md:text-5xl">
-                Looking for someone who can own more than a ticket?
+                Need an engineer who can take the work from idea to production?
               </h2>
               <p className="mt-4 max-w-2xl text-lg leading-8 text-muted">
-                I am open to remote international roles where product judgment,
-                full-stack execution and clear communication matter.
+                I am available for remote product engineering roles, contract
+                work and selected custom software projects for companies that
+                value product judgment, full-stack execution and clear
+                communication.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Link href="/contact" className="button-primary">
-                Start a conversation
+                Discuss an opportunity
               </Link>
               <ExternalLink href={profile.linkedin} variant="muted">
                 View LinkedIn

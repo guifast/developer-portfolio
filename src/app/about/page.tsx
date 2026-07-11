@@ -44,7 +44,7 @@ export default function AboutPage() {
               </div>
               <div className="border-l border-border pl-4">
                 <p className="text-sm font-semibold text-white">
-                  Remote international focus
+                  Remote teams and selected client work
                 </p>
                 <p className="mt-1 text-sm text-muted">
                   Full-stack and product engineering
@@ -98,7 +98,8 @@ export default function AboutPage() {
               </p>
               <p>
                 My work spans product thinking, UX, frontend, backend, data
-                modeling, APIs, cloud infrastructure and post-launch maintenance.
+                modeling, APIs, cloud infrastructure and post-launch
+                maintenance.
               </p>
               <p>
                 Before focusing fully on software engineering, I worked with
@@ -107,9 +108,10 @@ export default function AboutPage() {
                 operational pressure behind a feature request.
               </p>
               <p>
-                I am currently looking for a remote international opportunity
-                where I can contribute as a full-stack or product engineer, work
-                with a strong team and take on larger technical challenges.
+                I am open to remote international roles, contract work and
+                selected software projects. The best fit is work where I can
+                understand the operation, make sound product decisions and own
+                the path from implementation to production.
               </p>
             </div>
           </div>

@@ -5,10 +5,11 @@ export const profile = {
   name: "Guilherme Fath",
   title: "Full-Stack Product Engineer",
   positioning:
-    "Full-stack product engineer building SaaS products, business systems and AI integrations that hold up in daily use.",
+    "Full-stack product engineer building reliable SaaS products, business systems and AI integrations for companies, startups and remote teams.",
   location: "Lajeado, Brazil",
   timezone: "America/Sao_Paulo · Americas-friendly time zones",
-  availability: "Open to remote international opportunities",
+  availability:
+    "Open to remote roles, contract work and selected software projects",
   email: "fathguilherme@gmail.com",
   phone: {
     display: "+55 54 99328-5257",

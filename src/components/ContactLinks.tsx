@@ -6,27 +6,30 @@ import { profile } from "@/content/profile";
 export function ContactLinks() {
   const hasEmail = !profile.email.startsWith("CONFIGURE_");
   const message = encodeURIComponent(
-    "Hi Guilherme, I saw your portfolio and would like to talk.",
+    "Hi Guilherme, I found your portfolio and would like to talk about a project or opportunity.",
   );
   const whatsappUrl = `https://wa.me/${profile.phone.whatsapp}?text=${message}`;
   const smsUrl = `sms:${profile.phone.e164}?&body=${message}`;
   const emailUrl = `mailto:${profile.email}?subject=${encodeURIComponent(
-    "Remote opportunity",
+    "Project or work opportunity",
   )}&body=${message}`;
 
   return (
     <div className="overflow-hidden rounded-lg border border-border bg-surface">
       <div className="relative border-b border-border p-6 md:p-7">
-        <div className="absolute inset-0 bg-grid opacity-20" aria-hidden="true" />
+        <div
+          className="absolute inset-0 bg-grid opacity-20"
+          aria-hidden="true"
+        />
         <div className="relative">
           <p className="eyebrow mb-3">Contact options</p>
           <h2 className="text-balance text-3xl font-semibold tracking-normal text-white">
-            Choose the channel that fits the context.
+            Choose the easiest way to start.
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-muted">
-            Email works best for roles and longer context. WhatsApp is faster
-            for a first conversation or scheduling. SMS is there when you need a
-            simpler fallback.
+            Email works best for role details and project briefs. WhatsApp is
+            faster for a first conversation or scheduling. SMS is available as a
+            simple fallback.
           </p>
         </div>
       </div>
@@ -44,7 +47,7 @@ export function ContactLinks() {
           href={emailUrl}
           label="Send a professional email"
           detail={profile.email}
-          description="Best for remote roles, role details and longer messages."
+          description="Best for role details, project briefs and longer context."
           accent="secondary"
         />
         <ContactAction
