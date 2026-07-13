@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { profile } from "@/content/profile";
+import type { Locale } from "@/i18n/config";
+import { translate } from "@/i18n/translations";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createMetadata({
@@ -19,35 +21,40 @@ const principles = [
   "Explain technical choices in business language.",
 ] as const;
 
-export default function AboutPage() {
+export function AboutPageContent({ locale = "en" }: { locale?: Locale }) {
   return (
     <section className="overflow-hidden">
       <div className="container py-12 md:py-18 lg:py-24">
         <div className="relative grid gap-10 lg:min-h-[720px] lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
           <div className="relative z-10 max-w-2xl">
-            <p className="eyebrow mb-5">About</p>
+            <p className="eyebrow mb-5">{translate(locale, "About")}</p>
             <h1 className="text-balance font-display text-[clamp(3rem,7.2vw,6.45rem)] font-semibold leading-[0.92] tracking-normal text-white">
-              I like software that earns its place in the business.
+              {translate(
+                locale,
+                "I like software that earns its place in the business.",
+              )}
             </h1>
             <p className="mt-7 max-w-xl text-pretty text-xl leading-9 text-muted">
-              I build SaaS products, business systems and AI integrations for
-              teams that need the product to work beyond the demo.
+              {translate(
+                locale,
+                "I build SaaS products, business systems and AI integrations for teams that need the product to work beyond the demo.",
+              )}
             </p>
             <div className="mt-9 grid gap-3 sm:grid-cols-2">
               <div className="border-l border-accent/70 pl-4">
                 <p className="text-sm font-semibold text-white">
-                  {profile.location}
+                  {translate(locale, profile.location)}
                 </p>
                 <p className="mt-1 text-sm text-muted">
-                  Americas-friendly time zones
+                  {translate(locale, "Americas-friendly time zones")}
                 </p>
               </div>
               <div className="border-l border-border pl-4">
                 <p className="text-sm font-semibold text-white">
-                  Remote teams and selected client work
+                  {translate(locale, "Remote teams and selected client work")}
                 </p>
                 <p className="mt-1 text-sm text-muted">
-                  Full-stack and product engineering
+                  {translate(locale, "Full-stack and product engineering")}
                 </p>
               </div>
             </div>
@@ -60,7 +67,7 @@ export default function AboutPage() {
             />
             <Image
               src={profile.photo}
-              alt="Portrait of Guilherme Fath"
+              alt={translate(locale, "Portrait of Guilherme Fath")}
               width={1040}
               height={1560}
               priority
@@ -76,7 +83,7 @@ export default function AboutPage() {
                 Guilherme Fath
               </span>
               <span className="rounded-full border border-white/20 bg-black/25 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
-                Product engineer
+                {translate(locale, "Product engineer")}
               </span>
             </figcaption>
           </figure>
@@ -84,41 +91,44 @@ export default function AboutPage() {
 
         <div className="mt-14 grid gap-10 border-t border-border pt-12 lg:grid-cols-[0.88fr_1.12fr] lg:gap-16">
           <div>
-            <p className="eyebrow mb-4">Profile</p>
+            <p className="eyebrow mb-4">{translate(locale, "Profile")}</p>
             <div className="max-w-xl space-y-6 text-lg leading-8 text-muted">
               <p>
-                I am a full-stack product engineer based in Brazil. I build SaaS
-                products, business systems and third-party integrations with a
-                practical bias toward shipping.
+                {translate(
+                  locale,
+                  "I am a full-stack product engineer based in Brazil. I build SaaS products, business systems and third-party integrations with a practical bias toward shipping.",
+                )}
               </p>
               <p>
-                I have delivered more than five products, including two SaaS
-                products live with real users, across CRM, e-commerce, fitness
-                and real estate.
+                {translate(
+                  locale,
+                  "I have delivered more than five products, including two SaaS products live with real users, across CRM, e-commerce, fitness and real estate.",
+                )}
               </p>
               <p>
-                My work spans product thinking, UX, frontend, backend, data
-                modeling, APIs, cloud infrastructure and post-launch
-                maintenance.
+                {translate(
+                  locale,
+                  "My work spans product thinking, UX, frontend, backend, data modeling, APIs, cloud infrastructure and post-launch maintenance.",
+                )}
               </p>
               <p>
-                Before focusing fully on software engineering, I worked with
-                technical support, marketing and business operations. That
-                background helps me understand users, sales processes and the
-                operational pressure behind a feature request.
+                {translate(
+                  locale,
+                  "Before focusing fully on software engineering, I worked with technical support, marketing and business operations. That background helps me understand users, sales processes and the operational pressure behind a feature request.",
+                )}
               </p>
               <p>
-                I am open to remote international roles, contract work and
-                selected software projects. The best fit is work where I can
-                understand the operation, make sound product decisions and own
-                the path from implementation to production.
+                {translate(
+                  locale,
+                  "I am open to remote international roles, contract work and selected software projects. The best fit is work where I can understand the operation, make sound product decisions and own the path from implementation to production.",
+                )}
               </p>
             </div>
           </div>
 
           <div>
             <h2 className="text-3xl font-semibold tracking-normal text-white">
-              How I work
+              {translate(locale, "How I work")}
             </h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {principles.map((principle) => (
@@ -127,14 +137,19 @@ export default function AboutPage() {
                   className="min-h-28 rounded-lg border border-border bg-surface p-5 text-sm leading-6 text-muted"
                 >
                   <span className="mb-4 block h-1 w-10 rounded-full bg-accent/80" />
-                  {principle}
+                  {translate(locale, principle)}
                 </li>
               ))}
             </ul>
             <div className="mt-8 rounded-lg border border-border bg-elevated p-6">
-              <p className="font-semibold text-white">{profile.location}</p>
+              <p className="font-semibold text-white">
+                {translate(locale, profile.location)}
+              </p>
               <p className="mt-2 text-sm text-muted">
-                Working across Americas-friendly time zones.
+                {translate(
+                  locale,
+                  "Working across Americas-friendly time zones.",
+                )}
               </p>
             </div>
           </div>
@@ -142,4 +157,8 @@ export default function AboutPage() {
       </div>
     </section>
   );
+}
+
+export default function AboutPage() {
+  return <AboutPageContent />;
 }

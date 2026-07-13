@@ -4,11 +4,20 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { BrandMark } from "@/components/BrandMark";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { navigation, profile } from "@/content/profile";
+import {
+  localeFromPathname,
+  localePath,
+  stripLocaleFromPathname,
+} from "@/i18n/config";
+import { translate } from "@/i18n/translations";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const locale = localeFromPathname(pathname);
+  const basePathname = stripLocaleFromPathname(pathname);
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -42,28 +51,29 @@ export function SiteHeader() {
         href="#main-content"
         className="focus-ring sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-elevated focus:px-4 focus:py-2"
       >
-        Skip to content
+        {translate(locale, "Skip to content")}
       </a>
       <div className="container flex h-16 items-center justify-between gap-4">
         <Link
-          href="/"
+          href={localePath("/", locale)}
           className="focus-ring group inline-flex items-center gap-3 rounded text-sm font-semibold tracking-wide text-white"
         >
           <BrandMark className="transition group-hover:border-accent/40" />
           <span>Guilherme Fath</span>
         </Link>
         <nav
-          aria-label="Primary navigation"
+          aria-label={translate(locale, "Primary navigation")}
           className="hidden items-center gap-1 lg:flex"
         >
           {navigation.map((item) => {
             const active =
-              pathname === item.href ||
-              (item.href === "/projects" && pathname.startsWith("/projects"));
+              basePathname === item.href ||
+              (item.href === "/projects" &&
+                basePathname.startsWith("/projects"));
             return (
               <Link
                 key={item.href}
-                href={item.href}
+                href={localePath(item.href, locale)}
                 className={cn(
                   "focus-ring rounded-full px-4 py-2 text-sm transition",
                   active
@@ -71,12 +81,13 @@ export function SiteHeader() {
                     : "text-muted hover:text-white",
                 )}
               >
-                {item.label}
+                {translate(locale, item.label)}
               </Link>
             );
           })}
         </nav>
         <div className="hidden items-center gap-3 lg:flex">
+          <LanguageSwitcher />
           <Link
             href={profile.github}
             target="_blank"
@@ -95,20 +106,23 @@ export function SiteHeader() {
               LinkedIn <span className="sr-only">opens in a new tab</span>
             </Link>
           ) : null}
-          <Link href="/contact" className="button-primary">
-            Get in touch
+          <Link
+            href={localePath("/contact", locale)}
+            className="button-primary"
+          >
+            {translate(locale, "Get in touch")}
           </Link>
         </div>
         <button
           ref={buttonRef}
           type="button"
-          aria-label="Toggle navigation menu"
+          aria-label={translate(locale, "Toggle navigation menu")}
           aria-expanded={open}
           aria-controls="mobile-navigation"
           onClick={() => setOpen((value) => !value)}
           className="focus-ring inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-white lg:hidden"
         >
-          <span className="sr-only">Menu</span>
+          <span className="sr-only">{translate(locale, "Menu")}</span>
           <span aria-hidden="true" className="relative h-4 w-5">
             <span
               className={cn(
@@ -136,15 +150,18 @@ export function SiteHeader() {
           id="mobile-navigation"
           className="fixed inset-x-0 top-16 z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-border bg-ink p-4 lg:hidden"
         >
-          <nav aria-label="Mobile navigation" className="grid gap-2">
+          <nav
+            aria-label={translate(locale, "Mobile navigation")}
+            className="grid gap-2"
+          >
             {navigation.map((item) => (
               <Link
                 key={item.href}
-                href={item.href}
+                href={localePath(item.href, locale)}
                 onClick={closeMenu}
                 className="focus-ring rounded-lg border border-border bg-surface px-4 py-4 text-base font-medium text-white"
               >
-                {item.label}
+                {translate(locale, item.label)}
               </Link>
             ))}
             <Link
@@ -170,6 +187,7 @@ export function SiteHeader() {
               </Link>
             ) : null}
           </nav>
+          <LanguageSwitcher className="mt-4" />
         </div>
       ) : null}
     </header>

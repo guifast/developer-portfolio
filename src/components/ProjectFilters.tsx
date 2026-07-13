@@ -2,25 +2,36 @@
 
 import { useMemo, useState } from "react";
 import { ProjectCard } from "@/components/ProjectCard";
-import { projectFilters, projects } from "@/content/projects";
+import type { Project } from "@/content/projects";
+import type { Locale } from "@/i18n/config";
+import { translate } from "@/i18n/translations";
 import { cn } from "@/lib/utils";
 
-export function ProjectFilters() {
-  const [activeFilter, setActiveFilter] = useState<string>("All");
+export function ProjectFilters({
+  locale = "en",
+  projects,
+  filters,
+}: {
+  locale?: Locale;
+  projects: Project[];
+  filters: readonly string[];
+}) {
+  const allFilter = translate(locale, "All");
+  const [activeFilter, setActiveFilter] = useState<string>(allFilter);
 
   const visibleProjects = useMemo(() => {
-    if (activeFilter === "All") return projects;
+    if (activeFilter === allFilter) return projects;
     return projects.filter((project) => project.tags.includes(activeFilter));
-  }, [activeFilter]);
+  }, [activeFilter, allFilter, projects]);
 
   return (
     <div>
       <div
         className="mb-8 flex flex-wrap gap-2"
         role="list"
-        aria-label="Project filters"
+        aria-label={translate(locale, "Project filters")}
       >
-        {["All", ...projectFilters].map((filter) => (
+        {[allFilter, ...filters].map((filter) => (
           <button
             key={filter}
             type="button"
@@ -43,6 +54,7 @@ export function ProjectFilters() {
             key={project.slug}
             project={project}
             priority={index === 0}
+            locale={locale}
           />
         ))}
       </div>

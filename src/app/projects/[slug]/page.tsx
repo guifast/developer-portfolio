@@ -7,6 +7,10 @@ import { ExternalLink } from "@/components/ExternalLink";
 import { ProjectStatus } from "@/components/ProjectStatus";
 import { TechPill } from "@/components/TechPill";
 import { getProject, projects } from "@/content/projects";
+import type { Locale } from "@/i18n/config";
+import { localePath } from "@/i18n/config";
+import { getLocalizedProject, getLocalizedProjects } from "@/i18n/content";
+import { translate } from "@/i18n/translations";
 import { createMetadata } from "@/lib/metadata";
 
 type PageProps = {
@@ -37,12 +41,26 @@ export async function generateMetadata({
 
 export default async function ProjectCasePage({ params }: PageProps) {
   const { slug } = await params;
-  const project = getProject(slug);
+  return <ProjectCaseContent slug={slug} locale="en" />;
+}
+
+export function ProjectCaseContent({
+  slug,
+  locale,
+}: {
+  slug: string;
+  locale: Locale;
+}) {
+  const project = getLocalizedProject(locale, slug);
+  const localizedProjects = getLocalizedProjects(locale);
 
   if (!project) notFound();
 
-  const projectIndex = projects.findIndex((item) => item.slug === project.slug);
-  const nextProject = projects[(projectIndex + 1) % projects.length];
+  const projectIndex = localizedProjects.findIndex(
+    (item) => item.slug === project.slug,
+  );
+  const nextProject =
+    localizedProjects[(projectIndex + 1) % localizedProjects.length];
 
   const projectJsonLd = {
     "@context": "https://schema.org",
@@ -63,7 +81,7 @@ export default async function ProjectCasePage({ params }: PageProps) {
         <div className="container py-14 md:py-20">
           <div className="max-w-4xl">
             <div className="mb-5 flex flex-wrap items-center gap-3">
-              <ProjectStatus status={project.status} />
+              <ProjectStatus status={project.status} locale={locale} />
               <span className="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted">
                 {project.category}
               </span>
@@ -76,35 +94,47 @@ export default async function ProjectCasePage({ params }: PageProps) {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ExternalLink href={project.url} variant="button">
-                Visit product
+                {translate(locale, "Visit product")}
               </ExternalLink>
-              <Link href="/projects" className="button-secondary">
-                All work
+              <Link
+                href={localePath("/projects", locale)}
+                className="button-secondary"
+              >
+                {translate(locale, "All work")}
               </Link>
             </div>
           </div>
         </div>
       </section>
       <div className="container grid gap-10 py-12 lg:grid-cols-[220px_1fr] lg:py-16">
-        <CaseNavigation />
+        <CaseNavigation locale={locale} />
         <article className="min-w-0">
-          <CaseSection id="overview" title="Overview">
+          <CaseSection id="overview" title={translate(locale, "Overview")}>
             <div className="grid gap-5 text-lg leading-8 text-muted">
               {project.overview.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
           </CaseSection>
-          <CaseSection id="business-problem" title="Business problem">
+          <CaseSection
+            id="business-problem"
+            title={translate(locale, "Business problem")}
+          >
             <p className="case-copy">{project.businessProblem}</p>
           </CaseSection>
-          <CaseSection id="product-approach" title="Product approach">
+          <CaseSection
+            id="product-approach"
+            title={translate(locale, "Product approach")}
+          >
             <p className="case-copy">{project.productApproach}</p>
           </CaseSection>
-          <CaseSection id="my-role" title="My role">
+          <CaseSection id="my-role" title={translate(locale, "My role")}>
             <p className="case-copy">{project.role}</p>
           </CaseSection>
-          <CaseSection id="key-capabilities" title="Key capabilities">
+          <CaseSection
+            id="key-capabilities"
+            title={translate(locale, "Key capabilities")}
+          >
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {project.capabilities.map((capability) => (
                 <div
@@ -116,34 +146,49 @@ export default async function ProjectCasePage({ params }: PageProps) {
               ))}
             </div>
           </CaseSection>
-          <CaseSection id="architecture" title="Architecture">
+          <CaseSection
+            id="architecture"
+            title={translate(locale, "Architecture")}
+          >
             <ArchitectureDiagram
-              title={`${project.name} system view`}
+              title={`${project.name} ${translate(locale, "system view")}`}
               kind={project.architecture.kind}
               nodes={project.architecture.nodes}
             />
           </CaseSection>
-          <CaseSection id="technical-decisions" title="Technical decisions">
+          <CaseSection
+            id="technical-decisions"
+            title={translate(locale, "Technical decisions")}
+          >
             <CardGrid items={project.technicalDecisions} />
           </CaseSection>
-          <CaseSection id="challenges" title="Challenges and trade-offs">
+          <CaseSection
+            id="challenges"
+            title={translate(locale, "Challenges and trade-offs")}
+          >
             <CardGrid items={project.challenges} />
           </CaseSection>
-          <CaseSection id="production" title="Production and operations">
+          <CaseSection
+            id="production"
+            title={translate(locale, "Production and operations")}
+          >
             <p className="case-copy">{project.production}</p>
           </CaseSection>
-          <CaseSection id="stack" title="Stack">
+          <CaseSection id="stack" title={translate(locale, "Stack")}>
             <div className="flex flex-wrap gap-2">
               {project.stack.map((item) => (
                 <TechPill key={item}>{item}</TechPill>
               ))}
             </div>
           </CaseSection>
-          <CaseSection id="what-i-learned" title="What I learned">
+          <CaseSection
+            id="what-i-learned"
+            title={translate(locale, "What I learned")}
+          >
             <p className="case-copy">{project.learned}</p>
           </CaseSection>
           <section className="rounded-lg border border-border bg-surface p-6">
-            <p className="eyebrow mb-3">Next project</p>
+            <p className="eyebrow mb-3">{translate(locale, "Next project")}</p>
             <h2 className="text-2xl font-semibold text-white">
               {nextProject.name}
             </h2>
@@ -151,10 +196,10 @@ export default async function ProjectCasePage({ params }: PageProps) {
               {nextProject.summary}
             </p>
             <Link
-              href={`/projects/${nextProject.slug}`}
+              href={localePath(`/projects/${nextProject.slug}`, locale)}
               className="button-secondary mt-5"
             >
-              Read next case
+              {translate(locale, "Read next case")}
             </Link>
           </section>
         </article>

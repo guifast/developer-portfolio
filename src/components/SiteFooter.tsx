@@ -1,22 +1,30 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ExternalLink } from "@/components/ExternalLink";
 import { BrandMark } from "@/components/BrandMark";
 import { navigation, profile } from "@/content/profile";
+import { localeFromPathname, localePath } from "@/i18n/config";
+import { translate } from "@/i18n/translations";
 
 export function SiteFooter() {
+  const pathname = usePathname();
+  const locale = localeFromPathname(pathname);
+
   return (
     <footer className="border-t border-border bg-ink">
       <div className="container grid gap-8 py-10 md:grid-cols-[1fr_auto] md:py-14">
         <div>
           <Link
-            href="/"
+            href={localePath("/", locale)}
             className="focus-ring group inline-flex items-center gap-3 rounded text-lg font-semibold text-white"
           >
             <BrandMark className="h-9 w-9 transition group-hover:border-accent/40" />
             <span>Guilherme Fath</span>
           </Link>
           <p className="mt-3 max-w-xl text-sm leading-6 text-muted">
-            {profile.positioning}
+            {translate(locale, profile.positioning)}
           </p>
         </div>
         <div className="flex flex-col gap-4 md:items-end">
@@ -27,10 +35,10 @@ export function SiteFooter() {
             {navigation.map((item) => (
               <Link
                 key={item.href}
-                href={item.href}
+                href={localePath(item.href, locale)}
                 className="focus-ring rounded text-muted hover:text-white"
               >
-                {item.label}
+                {translate(locale, item.label)}
               </Link>
             ))}
           </nav>

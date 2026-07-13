@@ -4,23 +4,28 @@ import type { Project } from "@/content/projects";
 import { ExternalLink } from "@/components/ExternalLink";
 import { ProjectStatus } from "@/components/ProjectStatus";
 import { TechPill } from "@/components/TechPill";
+import type { Locale } from "@/i18n/config";
+import { localePath } from "@/i18n/config";
+import { translate } from "@/i18n/translations";
 
 export function ProjectCard({
   project,
   priority = false,
+  locale = "en",
 }: {
   project: Project;
   priority?: boolean;
+  locale?: Locale;
 }) {
   return (
     <article className="group grid overflow-hidden rounded-lg border border-white/10 bg-surface/90 shadow-[0_24px_90px_rgba(0,0,0,0.26)] transition hover:border-white/20 hover:bg-elevated md:grid-cols-[0.95fr_1.05fr]">
       <Link
-        href={`/projects/${project.slug}`}
+        href={localePath(`/projects/${project.slug}`, locale)}
         className="focus-ring relative block min-h-64 overflow-hidden bg-[#030406]"
       >
         <Image
           src={project.cover}
-          alt={`${project.name} product interface`}
+          alt={`${project.name} ${translate(locale, "product interface")}`}
           width={1600}
           height={1000}
           priority={priority}
@@ -29,10 +34,10 @@ export function ProjectCard({
       </Link>
       <div className="flex flex-col gap-5 border-t border-white/8 p-5 sm:p-7 md:border-l md:border-t-0">
         <div className="flex flex-wrap items-center gap-3">
-          <ProjectStatus status={project.status} />
+          <ProjectStatus status={project.status} locale={locale} />
           {project.privateSource ? (
             <span className="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted">
-              Private source code
+              {translate(locale, "Private source code")}
             </span>
           ) : null}
         </div>
@@ -49,11 +54,14 @@ export function ProjectCard({
           ))}
         </div>
         <div className="mt-auto flex flex-wrap gap-3">
-          <Link href={`/projects/${project.slug}`} className="button-secondary">
-            Read case
+          <Link
+            href={localePath(`/projects/${project.slug}`, locale)}
+            className="button-secondary"
+          >
+            {translate(locale, "Read case")}
           </Link>
           <ExternalLink href={project.url} variant="muted">
-            Live product
+            {translate(locale, "Live product")}
           </ExternalLink>
         </div>
       </div>

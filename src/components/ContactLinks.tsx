@@ -2,16 +2,21 @@ import Link from "next/link";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { ExternalLink } from "@/components/ExternalLink";
 import { profile } from "@/content/profile";
+import type { Locale } from "@/i18n/config";
+import { translate } from "@/i18n/translations";
 
-export function ContactLinks() {
+export function ContactLinks({ locale = "en" }: { locale?: Locale }) {
   const hasEmail = !profile.email.startsWith("CONFIGURE_");
   const message = encodeURIComponent(
-    "Hi Guilherme, I found your portfolio and would like to talk about a project or opportunity.",
+    translate(
+      locale,
+      "Hi Guilherme, I found your portfolio and would like to talk about a project or opportunity.",
+    ),
   );
   const whatsappUrl = `https://wa.me/${profile.phone.whatsapp}?text=${message}`;
   const smsUrl = `sms:${profile.phone.e164}?&body=${message}`;
   const emailUrl = `mailto:${profile.email}?subject=${encodeURIComponent(
-    "Project or work opportunity",
+    translate(locale, "Project or work opportunity"),
   )}&body=${message}`;
 
   return (
@@ -22,14 +27,15 @@ export function ContactLinks() {
           aria-hidden="true"
         />
         <div className="relative">
-          <p className="eyebrow mb-3">Contact options</p>
+          <p className="eyebrow mb-3">{translate(locale, "Contact options")}</p>
           <h2 className="text-balance text-3xl font-semibold tracking-normal text-white">
-            Choose the easiest way to start.
+            {translate(locale, "Choose the easiest way to start.")}
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-muted">
-            Email works best for role details and project briefs. WhatsApp is
-            faster for a first conversation or scheduling. SMS is available as a
-            simple fallback.
+            {translate(
+              locale,
+              "Email works best for role details and project briefs. WhatsApp is faster for a first conversation or scheduling. SMS is available as a simple fallback.",
+            )}
           </p>
         </div>
       </div>
@@ -37,31 +43,43 @@ export function ContactLinks() {
       <div className="grid gap-4 p-4 md:p-5">
         <ContactAction
           href={whatsappUrl}
-          label="Start on WhatsApp"
+          label={translate(locale, "Start on WhatsApp")}
           detail={profile.phone.display}
-          description="Good for a first hello, scheduling or quick context."
+          description={translate(
+            locale,
+            "Good for a first hello, scheduling or quick context.",
+          )}
           accent="primary"
           external
+          locale={locale}
         />
         <ContactAction
           href={emailUrl}
-          label="Send a professional email"
+          label={translate(locale, "Send a professional email")}
           detail={profile.email}
-          description="Best for role details, project briefs and longer context."
+          description={translate(
+            locale,
+            "Best for role details, project briefs and longer context.",
+          )}
           accent="secondary"
+          locale={locale}
         />
         <ContactAction
           href={smsUrl}
-          label="Send SMS"
+          label={translate(locale, "Send SMS")}
           detail={profile.phone.display}
-          description="A direct fallback when WhatsApp is not the right channel."
+          description={translate(
+            locale,
+            "A direct fallback when WhatsApp is not the right channel.",
+          )}
           accent="quiet"
+          locale={locale}
         />
       </div>
 
       <div className="grid gap-5 border-t border-border bg-ink/45 p-5 md:grid-cols-[1fr_auto] md:items-end">
         <div>
-          <p className="eyebrow mb-2">Direct email</p>
+          <p className="eyebrow mb-2">{translate(locale, "Direct email")}</p>
           {hasEmail ? (
             <Link
               href={`mailto:${profile.email}`}
@@ -73,15 +91,15 @@ export function ContactLinks() {
             <p className="text-lg font-semibold text-white">CONFIGURE_EMAIL</p>
           )}
         </div>
-        <CopyEmailButton />
+        <CopyEmailButton locale={locale} />
       </div>
 
       <div className="flex flex-wrap gap-3 border-t border-border p-5">
         <ExternalLink href={profile.github} variant="muted">
-          View GitHub
+          {translate(locale, "View GitHub")}
         </ExternalLink>
         <ExternalLink href={profile.linkedin} variant="muted">
-          View LinkedIn
+          {translate(locale, "View LinkedIn")}
         </ExternalLink>
       </div>
     </div>
@@ -95,6 +113,7 @@ function ContactAction({
   description,
   accent,
   external = false,
+  locale,
 }: {
   href: string;
   label: string;
@@ -102,6 +121,7 @@ function ContactAction({
   description: string;
   accent: "primary" | "secondary" | "quiet";
   external?: boolean;
+  locale: Locale;
 }) {
   const tone =
     accent === "primary"
@@ -124,7 +144,7 @@ function ContactAction({
           </span>
           {accent === "primary" ? (
             <span className="rounded-full border border-accent/35 bg-accent/15 px-2.5 py-1 text-xs font-semibold text-accent-light">
-              Fastest
+              {translate(locale, "Fastest")}
             </span>
           ) : null}
         </span>
@@ -141,7 +161,11 @@ function ContactAction({
       >
         ↗
       </span>
-      {external ? <span className="sr-only">opens in a new tab</span> : null}
+      {external ? (
+        <span className="sr-only">
+          {translate(locale, "opens in a new tab")}
+        </span>
+      ) : null}
     </a>
   );
 }

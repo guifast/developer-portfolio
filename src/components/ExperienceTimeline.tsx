@@ -1,6 +1,18 @@
-import { experiences } from "@/content/experience";
+import type { experiences as experienceSource } from "@/content/experience";
+import type { Locale } from "@/i18n/config";
+import { getLocalizedExperiences } from "@/i18n/content";
+import { translate } from "@/i18n/translations";
 
-export function ExperienceTimeline({ compact = false }: { compact?: boolean }) {
+export function ExperienceTimeline({
+  compact = false,
+  locale = "en",
+}: {
+  compact?: boolean;
+  locale?: Locale;
+}) {
+  const experiences = getLocalizedExperiences(
+    locale,
+  ) as typeof experienceSource;
   const items = compact ? experiences.slice(0, 3) : experiences;
 
   return (
@@ -39,7 +51,7 @@ export function ExperienceTimeline({ compact = false }: { compact?: boolean }) {
           ) : null}
           {experience.needsConfirmation ? (
             <p className="mt-4 text-xs text-muted">
-              Period marked as content to confirm.
+              {translate(locale, "Period marked as content to confirm.")}
             </p>
           ) : null}
         </article>
